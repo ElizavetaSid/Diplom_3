@@ -8,7 +8,12 @@ from locators.main_page_locators import MainPageLocators
 from url import URL
 
 
+
 class MainPage(BasePage):
+
+    def __init__(self, web_driver):
+        self.driver = web_driver
+
     @allure.step('Переход на страницу аккаунта')
     def navigate_to_account_page(self):
         self.navigate_to_page(URL.USER_ACCOUNT_PAGE)
@@ -23,7 +28,8 @@ class MainPage(BasePage):
 
     @allure.step('Клик по кнопке Конструктор')
     def click_constructor_tab(self):
-        self.click_on_element(MainPageLocators.CONSTRUCTOR_TAB)
+        constructor_tab = self.driver.find_element(*MainPageLocators.CONSTRUCTOR_TAB)
+        self.driver.execute_script("arguments[0].click();", constructor_tab)
 
 
     @allure.step('Проверка отображения раздела "Конструктор"')
@@ -33,7 +39,8 @@ class MainPage(BasePage):
 
     @allure.step('Клик по кнопке Лента заказов')
     def click_order_feed_tab(self):
-        self.click_on_element(MainPageLocators.ORDER_FEED_TAB)
+        orderfeed_tab = self.driver.find_element(*MainPageLocators.ORDER_FEED_TAB)
+        self.driver.execute_script("arguments[0].click();", orderfeed_tab)
 
 
     @allure.step('Проверка отображения раздела "Лента заказов"')
@@ -43,7 +50,8 @@ class MainPage(BasePage):
 
     @allure.step('Клик по ингредиенту')
     def click_ingredient_item(self):
-        self.click_on_element(MainPageLocators.BUN_ITEM)
+        bun_item = self.driver.find_element(*MainPageLocators.BUN_ITEM)
+        self.driver.execute_script("arguments[0].click();", bun_item)
 
 
     @allure.step('Проверка отображения попапа с деталями ингредиента')

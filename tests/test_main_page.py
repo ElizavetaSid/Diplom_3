@@ -15,8 +15,7 @@ class TestMainPage:
             main_page.navigate_to_account_page()
 
         with allure.step('Нажатие на "Конструктор"'):
-            constructor_tab = driver.find_element(*MainPageLocators.CONSTRUCTOR_TAB)
-            driver.execute_script("arguments[0].click();", constructor_tab)
+            main_page.click_constructor_tab()
 
         with allure.step('Проверка отображения раздела "Собери бургер"'):
             assert main_page.check_construction_section_displayed(), 'Раздел "Собери бургер" не отображается!'
@@ -30,8 +29,7 @@ class TestMainPage:
             main_page.navigate_to_account_page()
 
         with allure.step('Нажатие на "Ленту заказов"'):
-            orderfeed_tab = driver.find_element(*MainPageLocators.ORDER_FEED_TAB)
-            driver.execute_script("arguments[0].click();", orderfeed_tab)
+            main_page.click_order_feed_tab()
 
         with allure.step('Проверка отображения раздела "Лента заказов"'):
             assert main_page.check_order_feed_section_displayed(), 'Раздел "Лента заказов" не отображается'
@@ -45,8 +43,8 @@ class TestMainPage:
             main_page.navigate_to_main_page()
 
         with allure.step('Нажатие на ингредиент "Краторная булка N-200i"'):
-            ingredient_bun = driver.find_element(*MainPageLocators.BUN_ITEM)
-            driver.execute_script("argumets[0].click();", ingredient_bun)
+            main_page.click_ingredient_item()
+    
 
         with allure.step('Проверка отображения попапа с деталями'):
             assert main_page.check_ingredient_details_displayed(), 'Попап с деталями ингредиента не отображается'
